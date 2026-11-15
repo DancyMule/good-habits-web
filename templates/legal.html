@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · Good Habits{% endblock %}
+{% block description %}{{ page.title }} · Good Habits{% endblock %}
+{% block body_class %}doc{% endblock %}
+
+{% block alternates %}
+  <link rel="alternate" hreflang="{{ page.lang }}" href="{{ absolute(page.path) }}">
+  <link rel="alternate" hreflang="{{ 'en' if page.lang == 'es' else 'es' }}" href="{{ absolute(page.alternate) }}">
+{% endblock %}
+
+{% block switch %}
+  <a class="lang" href="{{ url(page.alternate) }}" lang="{{ 'en' if page.lang == 'es' else 'es' }}">{{ t.switch_label }}</a>
+{% endblock %}
+
+{% block main %}
+<article class="wrap wrap--narrow prose">
+  {{ page.body }}
+</article>
+{% endblock %}

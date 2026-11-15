@@ -1,0 +1,208 @@
+lang = "en"
+path = "/en/"
+locale = "en_US"
+title = "Good Habits: cute reminders for small daily habits"
+description = "Gentle reminders for small habits like drinking water, stretching, reading or meditating. Works offline. For iPhone, Android and Wear OS."
+og_image = "/assets/img/og-en.png"
+og_alt = "Pelime and the Good Habits buddies with the tagline Small steps, every day"
+switch_label = "Español"
+skip = "Skip to content"
+
+[nav]
+features = "Features"
+mascots = "Buddies"
+plans = "Plans"
+faq = "FAQ"
+cta = "Download"
+cta_soon = "Coming soon"
+
+[hero]
+eyebrow = "Small steps, every day"
+title = "Cute reminders that actually show up"
+body = "Good Habits gives you a friendly nudge (right on time) to drink water, stretch, read or meditate. A little buddy keeps you company and nobody scolds you when you miss one."
+soon = "Coming soon to iPhone and Android"
+soon_body = "Follow along to hear the day it lands."
+follow = "Follow on Instagram"
+free_note = "Free. No ads."
+screen_alt = "Good Habits home screen with habits like drink water, stretch, read 10 pages and meditate 5 minutes"
+
+[offline]
+title = "Works offline. Right on time."
+body = "Reminders are scheduled on your phone. They show up with no signal and even in airplane mode."
+
+[features]
+eyebrow = "What it does"
+title = "Easy to use. Hard to forget."
+
+[[features.items]]
+icon = "clock"
+title = "Reminders your way"
+body = "At a set time, every few hours, on certain weekdays, once a month or just once. Add an end date if you want one."
+
+[[features.items]]
+icon = "bell"
+title = "Right from the notification"
+body = "Tap Done, snooze for 10 minutes or dismiss without opening the app."
+
+[[features.items]]
+icon = "folder"
+title = "Groups for your routines"
+body = "Bundle habits into routines and pause a whole group when you need a break."
+
+[[features.items]]
+icon = "people"
+title = "Community routines"
+body = "Follow routines other people share. When the author improves one, you update it with a tap."
+
+[[features.items]]
+icon = "sync"
+title = "Your habits everywhere"
+body = "Sign in with Google (or Apple on iPhone) and sync your habits across your devices."
+
+[[features.items]]
+icon = "watch"
+title = "On your Wear OS watch"
+body = "See and complete reminders from your wrist. Available on Android."
+
+[screens]
+eyebrow = "Take a look"
+title = "Real screens from the app"
+
+[[screens.items]]
+file = "en-home"
+caption = "Your habits at a glance"
+alt = "Habit list with each next reminder"
+
+[[screens.items]]
+file = "en-notification"
+caption = "Done, snooze or dismiss"
+alt = "Stretch notification with Done, Snooze 10 min and Dismiss buttons"
+
+[[screens.items]]
+file = "en-editor"
+caption = "You pick how often"
+alt = "Habit editor with interval, every day, specific days, monthly or one time frequency"
+
+[mascots]
+eyebrow = "The buddies"
+title = "Pick who keeps you company"
+body = "Six buddies with the same big heart. Each one brings its own reminder sound."
+plans = "Pelime and Gotí are free. Lunel, Solei, Nubi and Nopi come with Premium."
+premium = "Premium"
+free = "Free"
+
+[[mascots.items]]
+id = "pelime"
+name = "Pelime"
+idea = "Leaf sprout"
+premium = false
+
+[[mascots.items]]
+id = "goti"
+name = "Gotí"
+idea = "Water drop"
+premium = false
+
+[[mascots.items]]
+id = "lunel"
+name = "Lunel"
+idea = "Night owl blob"
+premium = true
+
+[[mascots.items]]
+id = "solei"
+name = "Solei"
+idea = "Warm little sun"
+premium = true
+
+[[mascots.items]]
+id = "nubi"
+name = "Nubi"
+idea = "Soft cloud"
+premium = true
+
+[[mascots.items]]
+id = "nopi"
+name = "Nopi"
+idea = "Cactus with a flower"
+premium = true
+
+[plans]
+eyebrow = "Plans"
+title = "Start for free"
+
+[plans.free]
+name = "Free"
+price = "$0"
+items = ["Up to 4 habits", "Pelime and Gotí", "Offline reminders", "Groups and community routines", "No ads"]
+
+[plans.premium]
+name = "Premium"
+price = "Monthly or yearly"
+note = "You see the price in your phone's store before you pay."
+items = ["Up to 99 habits", "All six buddies", "Everything in Free"]
+
+[privacy]
+eyebrow = "Privacy"
+title = "No ads and no fine print"
+items = [
+  "The app has no ads and no advertising tools.",
+  "Usage stats carry no personal data and you can turn them off in Profile.",
+  "Delete your account from the app whenever you want.",
+]
+link = "Read the privacy policy"
+
+[faq]
+eyebrow = "FAQ"
+title = "Questions people ask"
+
+[[faq.items]]
+q = "How much does it cost?"
+a = "It's free for up to 4 habits with Pelime and Gotí. Premium gives you up to 99 habits and all six buddies. You'll see the price in your phone's store."
+
+[[faq.items]]
+q = "Do I need internet?"
+a = "Not for reminders. They're scheduled on your phone and show up with no signal. You only need internet to sign in, sync and browse the community."
+
+[[faq.items]]
+q = "Does it work on iPhone and on my watch?"
+a = "It works on iPhone and Android. The watch app is for Wear OS. On iPhone your notifications show up on your Apple Watch like any other."
+
+[[faq.items]]
+q = "Is it a health app?"
+a = "No. Good Habits reminds you of your habits and helps you stay consistent. It doesn't replace advice from a health professional."
+
+[[faq.items]]
+q = "How do I delete my account?"
+a_html = "From the app, in Profile. You can also follow the <a href=\"{account_deletion}\">account deletion instructions</a>."
+
+[[faq.items]]
+q = "Where can I get help?"
+a_html = "Email us at <a href=\"mailto:{support_email}\">{support_email}</a>. A real person writes back."
+
+[closing]
+title = "Your next habit starts with a reminder"
+body = "Small steps, every day."
+
+[footer]
+tagline = "Small steps, every day."
+made = "Made in Mexico by an independent developer."
+legal = "Legal"
+contact = "Contact"
+follow = "Follow"
+privacy = "Privacy"
+terms = "Terms"
+account_deletion = "Account deletion"
+download = "Download"
+trademarks = "Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC."
+
+[links]
+privacy = "/privacy/"
+terms = "/terms/"
+account_deletion = "/account-deletion/"
+
+[badges]
+app_store = "/assets/badges/app-store-en.svg"
+app_store_alt = "Download on the App Store"
+google_play = "/assets/badges/google-play-en.png"
+google_play_alt = "Get it on Google Play"

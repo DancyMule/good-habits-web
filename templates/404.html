@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Good Habits{% endblock %}
+{% block description %}{{ t.description }}{% endblock %}
+{% block body_class %}notfound{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block main %}
+<section class="wrap wrap--narrow notfound__inner">
+  <div id="routine" class="card routine" hidden>
+    <p class="eyebrow" id="routine-intro"></p>
+    <h1 id="routine-name"></h1>
+    <p class="muted" id="routine-author"></p>
+    <p id="routine-description"></p>
+    <ul class="routine__habits" id="routine-habits"></ul>
+    <p><a class="btn" id="routine-install" href="{{ url('/download/') }}"></a></p>
+    <p class="muted small" id="routine-open-hint"></p>
+  </div>
+
+  <div id="routine-missing" hidden>
+    <img src="{{ url('/assets/img/mascots/nubi.webp') }}" alt="" width="140" height="140">
+    <h1 id="routine-missing-title"></h1>
+    <p><a class="btn" id="routine-missing-install" href="{{ url('/') }}"></a></p>
+  </div>
+
+  <div id="not-found">
+    <img src="{{ url('/assets/img/mascots/nubi.webp') }}" alt="" width="140" height="140">
+    <h1 id="not-found-title">Page not found</h1>
+    <p><a class="btn" id="not-found-home" href="{{ url('/') }}">Go to Good Habits</a></p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    var spanish = (navigator.language || "").toLowerCase().indexOf("es") === 0;
+    var basePath = {{ base_path | tojson }};
+    var path = window.location.pathname.slice(basePath.length);
+    var match = path.match(/^\/r\/([A-Za-z0-9]{6,16})\/?$/);
+
+    if (!match) {
+      if (spanish) {
+        document.documentElement.lang = "es";
+        document.getElementById("not-found-title").textContent = "No encontramos esta página";
+        document.getElementById("not-found-home").textContent = "Ir a Good Habits";
+      }
+      return;
+    }
+
+    var text = spanish ? {
+      intro: "Rutina de la comunidad de Good Habits",
+      author: "de @",
+      followers: function (count) { return count === 1 ? "1 seguidor" : count + " seguidores"; },
+      install: "Descarga Good Habits para seguir esta rutina",
+      hint: "Si ya tienes la app, abre este enlace desde tu teléfono.",
+      missing: "Esta rutina ya no está disponible",
+      missingInstall: "Conoce Good Habits"
+    } : {
+      intro: "A Good Habits community routine",
+      author: "by @",
+      followers: function (count) { return count === 1 ? "1 follower" : count + " followers"; },
+      install: "Get Good Habits to follow this routine",
+      hint: "If you already have the app, open this link on your phone.",
+      missing: "This routine is no longer available",
+      missingInstall: "Discover Good Habits"
+    };
+    if (spanish) document.documentElement.lang = "es";
+
+    document.getElementById("not-found").hidden = true;
+
+    function showMissing() {
+      document.title = text.missing;
+      document.getElementById("routine-missing-title").textContent = text.missing;
+      document.getElementById("routine-missing-install").textContent = text.missingInstall;
+      document.getElementById("routine-missing").hidden = false;
+    }
+
+    function time(minutes) {
+      if (minutes === null || minutes === undefined) return "";
+      var hours = Math.floor(minutes / 60);
+      var rest = minutes % 60;
+      return (hours < 10 ? "0" : "") + hours + ":" + (rest < 10 ? "0" : "") + rest;
+    }
+
+    fetch("https://api.getgoodhabits.app/api/v1/public/routines/" + encodeURIComponent(match[1]))
+      .then(function (response) {
+        if (!response.ok) throw new Error("missing");
+        return response.json();
+      })
+      .then(function (routine) {
+        document.title = routine.name + " · Good Habits";
+        document.getElementById("routine-intro").textContent = text.intro;
+        document.getElementById("routine-name").textContent = routine.name;
+        document.getElementById("routine-author").textContent =
+          text.author + routine.authorNickname + " · " + text.followers(routine.followerCount);
+        document.getElementById("routine-description").textContent = routine.description || "";
+        var list = document.getElementById("routine-habits");
+        routine.habits.forEach(function (habit) {
+          var item = document.createElement("li");
+          var at = time(habit.timeMinutesOfDay);
+          item.textContent = at ? habit.name + " · " + at : habit.name;
+          list.appendChild(item);
+        });
+        document.getElementById("routine-install").textContent = text.install;
+        document.getElementById("routine-open-hint").textContent = text.hint;
+        document.getElementById("routine").hidden = false;
+      })
+      .catch(showMissing);
+  })();
+</script>
+{% endblock %}

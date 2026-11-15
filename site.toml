@@ -1,0 +1,13 @@
+# Cambia launched a true el día del lanzamiento: activa los botones de tienda, el banner de iPhone y la redirección de /download/.
+launched = false
+
+origin = "https://getgoodhabits.app"
+app_store_id = "6822897834"
+app_store_url = "https://apps.apple.com/app/id6822897834"
+google_play_url = "https://play.google.com/store/apps/details?id=com.dancymule.goodhabits"
+app_store_provider_token = ""
+instagram_url = "https://www.instagram.com/goodhabitsapp/"
+instagram_handle = "@goodhabitsapp"
+hello_email = "hello@getgoodhabits.app"
+support_email = "support@getgoodhabits.app"
+privacy_email = "privacy@getgoodhabits.app"

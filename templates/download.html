@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% import "icons.html" as icons %}
+{% block title %}Download Good Habits{% endblock %}
+{% block description %}{{ t.hero.title }}. {{ t.hero.free_note }}{% endblock %}
+{% block body_class %}download{% endblock %}
+
+{% block main %}
+<section class="wrap wrap--narrow download__inner">
+  <img src="{{ url('/assets/img/mascots/pelime.webp') }}" alt="" width="140" height="140">
+  <h1 id="download-title">Download Good Habits</h1>
+  <p class="lead" id="download-body">{{ t.hero.title }}. {{ t.hero.free_note }}</p>
+  {% if site.launched %}
+  <div class="stores">
+    <a id="app-store-link" href="{{ site.app_store_url }}"><img id="app-store-badge" src="{{ url(t.badges.app_store) }}" alt="{{ t.badges.app_store_alt }}" height="52"></a>
+    <a id="google-play-link" href="{{ site.google_play_url }}"><img id="google-play-badge" src="{{ url(t.badges.google_play) }}" alt="{{ t.badges.google_play_alt }}" height="52"></a>
+  </div>
+  <p class="muted small" id="download-legal">{{ t.footer.trademarks }}</p>
+  {% else %}
+  <div class="soon">
+    <p class="soon__pill" id="download-soon">{{ icons.icon("phone", 20) }} <span>{{ t.hero.soon }}</span></p>
+    <a class="btn" href="{{ site.instagram_url }}" rel="noopener">{{ icons.instagram(20) }} <span id="download-follow">{{ t.hero.follow }}</span></a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    var spanish = (navigator.language || "").toLowerCase().indexOf("es") === 0;
+    if (spanish) {
+      document.documentElement.lang = "es";
+      document.title = "Descarga Good Habits";
+      document.getElementById("download-title").textContent = "Descarga Good Habits";
+      document.getElementById("download-body").textContent = {{ (es.hero.title ~ ". " ~ es.hero.free_note) | tojson }};
+    }
+    {% if site.launched %}
+    var APP_STORE = {{ site.app_store_url | tojson }};
+    var GOOGLE_PLAY = {{ site.google_play_url | tojson }};
+    var APP_STORE_PROVIDER_TOKEN = {{ site.app_store_provider_token | tojson }};
+
+    var params = new URLSearchParams(window.location.search);
+    var utm = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]
+      .filter(function (key) { return params.get(key); })
+      .map(function (key) { return key + "=" + encodeURIComponent(params.get(key)); })
+      .join("&");
+
+    var googlePlay = utm ? GOOGLE_PLAY + "&referrer=" + encodeURIComponent(utm) : GOOGLE_PLAY;
+    var campaign = [params.get("utm_source"), params.get("utm_campaign"), params.get("utm_content")]
+      .filter(Boolean).join("_").slice(0, 40);
+    var appStore = APP_STORE_PROVIDER_TOKEN && campaign
+      ? APP_STORE + "?pt=" + encodeURIComponent(APP_STORE_PROVIDER_TOKEN) + "&ct=" + encodeURIComponent(campaign)
+      : APP_STORE;
+
+    document.getElementById("app-store-link").href = appStore;
+    document.getElementById("google-play-link").href = googlePlay;
+
+    if (spanish) {
+      var appBadge = document.getElementById("app-store-badge");
+      appBadge.src = {{ url(es.badges.app_store) | tojson }};
+      appBadge.alt = {{ es.badges.app_store_alt | tojson }};
+      var playBadge = document.getElementById("google-play-badge");
+      playBadge.src = {{ url(es.badges.google_play) | tojson }};
+      playBadge.alt = {{ es.badges.google_play_alt | tojson }};
+      document.getElementById("download-legal").textContent = {{ es.footer.trademarks | tojson }};
+    }
+
+    var agent = navigator.userAgent || "";
+    var isIos = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+    var isAndroid = /Android/.test(agent);
+    if (isIos) window.location.replace(appStore);
+    else if (isAndroid) window.location.replace(googlePlay);
+    {% else %}
+    if (spanish) {
+      document.querySelector("#download-soon span").textContent = {{ es.hero.soon | tojson }};
+      document.getElementById("download-follow").textContent = {{ es.hero.follow | tojson }};
+    }
+    {% endif %}
+  })();
+</script>
+{% endblock %}

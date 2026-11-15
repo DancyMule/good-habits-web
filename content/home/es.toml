@@ -1,0 +1,213 @@
+lang = "es"
+path = "/"
+locale = "es_MX"
+title = "Good Habits: recordatorios lindos para tus hábitos"
+description = "App de recordatorios amables para hábitos pequeños: tomar agua, estirarte, leer o meditar. Funciona sin internet. Para iPhone, Android y Wear OS."
+og_image = "/assets/img/og-es.png"
+og_alt = "Pelime y los compas de Good Habits con el lema Pequeños pasos, cada día"
+switch_label = "English"
+skip = "Saltar al contenido"
+
+[nav]
+features = "Funciones"
+mascots = "Compas"
+plans = "Planes"
+faq = "Preguntas"
+cta = "Descargar"
+cta_soon = "Muy pronto"
+
+[hero]
+eyebrow = "Pequeños pasos, cada día"
+title = "Recordatorios lindos que sí llegan"
+body = "Good Habits te recuerda con cariño (y a tiempo) tomar agua, estirarte, leer o meditar. Un compa te acompaña y nadie te regaña si se te pasa."
+soon = "Muy pronto en iPhone y Android"
+soon_body = "Síguenos para enterarte el día que salga."
+follow = "Seguir en Instagram"
+free_note = "Gratis. Sin anuncios."
+screen_alt = "Pantalla de inicio de Good Habits con hábitos como tomar agua, estirarte, leer 10 páginas y meditar 5 minutos"
+
+[offline]
+title = "Funciona sin internet. Siempre a tiempo."
+body = "Los recordatorios se programan en tu teléfono. Llegan aunque no tengas señal o estés en modo avión."
+
+[features]
+eyebrow = "Lo que hace"
+title = "Simple de usar. Difícil de olvidar."
+
+[[features.items]]
+icon = "clock"
+title = "Recordatorios a tu manera"
+body = "A una hora fija, cada cierto tiempo, en días de la semana, cada mes o una sola vez. Con fecha de fin si la necesitas."
+
+[[features.items]]
+icon = "bell"
+title = "Todo desde la notificación"
+body = "Marca Hecho, pospón 10 minutos o descarta sin abrir la app."
+
+[[features.items]]
+icon = "folder"
+title = "Grupos para tus rutinas"
+body = "Junta tus hábitos por rutina y pausa un grupo completo cuando necesites un respiro."
+
+[[features.items]]
+icon = "people"
+title = "Rutinas de la comunidad"
+body = "Sigue rutinas que comparten otras personas. Si su autor la mejora, la actualizas con un toque."
+
+[[features.items]]
+icon = "sync"
+title = "Tus hábitos en todos lados"
+body = "Entra con Google (o con Apple en iPhone) y sincroniza tus hábitos entre tus dispositivos."
+
+[[features.items]]
+icon = "watch"
+title = "En tu reloj Wear OS"
+body = "Mira y completa tus recordatorios desde la muñeca. Disponible en Android."
+
+[screens]
+eyebrow = "Así se ve"
+title = "Capturas reales de la app"
+
+[[screens.items]]
+file = "es-home"
+caption = "Tus hábitos de un vistazo"
+alt = "Lista de hábitos con su próximo recordatorio"
+
+[[screens.items]]
+file = "es-notification"
+caption = "Hecho, posponer o descartar"
+alt = "Notificación de Estirarte con los botones Hecho, Posponer 10 min y Descartar"
+
+[[screens.items]]
+file = "es-editor"
+caption = "Tú eliges cada cuánto"
+alt = "Editor de hábito con frecuencia por intervalo, todos los días, días específicos, mensual o una vez"
+
+[[screens.items]]
+file = "es-done"
+caption = "Cada paso suma"
+alt = "Pantalla de Buen trabajo con Pelime después de completar Estirarte"
+
+[mascots]
+eyebrow = "Los compas"
+title = "Elige quién te acompaña"
+body = "Seis compas con el mismo corazón y cada uno con su propio sonido en los recordatorios."
+plans = "Pelime y Gotí son gratis. Lunel, Solei, Nubi y Nopi vienen con Premium."
+premium = "Premium"
+free = "Gratis"
+
+[[mascots.items]]
+id = "pelime"
+name = "Pelime"
+idea = "Brote de hoja"
+premium = false
+
+[[mascots.items]]
+id = "goti"
+name = "Gotí"
+idea = "Gota de agua"
+premium = false
+
+[[mascots.items]]
+id = "lunel"
+name = "Lunel"
+idea = "Burbuja nocturna"
+premium = true
+
+[[mascots.items]]
+id = "solei"
+name = "Solei"
+idea = "Solecito cálido"
+premium = true
+
+[[mascots.items]]
+id = "nubi"
+name = "Nubi"
+idea = "Nube suave"
+premium = true
+
+[[mascots.items]]
+id = "nopi"
+name = "Nopi"
+idea = "Nopal con flor"
+premium = true
+
+[plans]
+eyebrow = "Planes"
+title = "Empieza gratis"
+
+[plans.free]
+name = "Gratis"
+price = "$0"
+items = ["Hasta 4 hábitos", "Pelime y Gotí", "Recordatorios sin internet", "Grupos y rutinas de la comunidad", "Sin anuncios"]
+
+[plans.premium]
+name = "Premium"
+price = "Mensual o anual"
+note = "Ves el precio en la tienda de tu teléfono antes de pagar."
+items = ["Hasta 99 hábitos", "Los seis compas", "Todo lo del plan gratis"]
+
+[privacy]
+eyebrow = "Privacidad"
+title = "Sin anuncios y sin letras chiquitas"
+items = [
+  "La app no tiene anuncios ni herramientas de publicidad.",
+  "Las estadísticas de uso no llevan datos personales y las puedes apagar en Perfil.",
+  "Borras tu cuenta desde la app cuando quieras.",
+]
+link = "Lee la política de privacidad"
+
+[faq]
+eyebrow = "Preguntas"
+title = "Preguntas frecuentes"
+
+[[faq.items]]
+q = "¿Cuánto cuesta?"
+a = "Es gratis hasta 4 hábitos con Pelime y Gotí. Premium te da hasta 99 hábitos y los seis compas. El precio aparece en la tienda de tu teléfono."
+
+[[faq.items]]
+q = "¿Necesito internet?"
+a = "Para los recordatorios no. Se programan en tu teléfono y llegan aunque no tengas señal. Internet solo hace falta para iniciar sesión, sincronizar y ver la comunidad."
+
+[[faq.items]]
+q = "¿Funciona en iPhone y en mi reloj?"
+a = "Sí funciona en iPhone y Android. La app para reloj es para Wear OS. En iPhone las notificaciones se ven en tu Apple Watch como cualquier otra."
+
+[[faq.items]]
+q = "¿Es una app de salud?"
+a = "No. Good Habits te recuerda tus hábitos y te ayuda a ser constante. No reemplaza el consejo de un profesional de la salud."
+
+[[faq.items]]
+q = "¿Cómo borro mi cuenta?"
+a_html = "Desde la app, en Perfil. También tienes las <a href=\"{account_deletion}\">instrucciones de eliminación de cuenta</a>."
+
+[[faq.items]]
+q = "¿Dónde pido ayuda?"
+a_html = "Escríbenos a <a href=\"mailto:{support_email}\">{support_email}</a>. Te responde una persona."
+
+[closing]
+title = "Tu próximo hábito empieza con un recordatorio"
+body = "Pequeños pasos, cada día."
+
+[footer]
+tagline = "Pequeños pasos, cada día."
+made = "Hecho en México por un desarrollador independiente."
+legal = "Legal"
+contact = "Contacto"
+follow = "Síguenos"
+privacy = "Privacidad"
+terms = "Términos"
+account_deletion = "Eliminación de cuenta"
+download = "Descargar"
+trademarks = "Apple y el logotipo de Apple son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países y regiones. App Store es una marca de servicio de Apple Inc. Google Play y el logotipo de Google Play son marcas de Google LLC."
+
+[links]
+privacy = "/es/privacy/"
+terms = "/es/terms/"
+account_deletion = "/es/account-deletion/"
+
+[badges]
+app_store = "/assets/badges/app-store-es.svg"
+app_store_alt = "Descárgalo en el App Store"
+google_play = "/assets/badges/google-play-es.png"
+google_play_alt = "Disponible en Google Play"

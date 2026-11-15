@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+{% import "icons.html" as icons %}
+{% block title %}{{ t.title }}{% endblock %}
+{% block body_class %}home{% endblock %}
+
+{% block alternates %}
+  <link rel="alternate" hreflang="es" href="{{ absolute('/') }}">
+  <link rel="alternate" hreflang="en" href="{{ absolute('/en/') }}">
+  <link rel="alternate" hreflang="x-default" href="{{ absolute('/') }}">
+{% endblock %}
+
+{% block head %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "{{ site.origin }}/#org",
+        "name": "Good Habits",
+        "url": "{{ site.origin }}/",
+        "logo": "{{ site.origin }}/assets/img/icon-512.png",
+        "email": "{{ site.hello_email }}",
+        "sameAs": ["{{ site.instagram_url }}"]
+      },
+      {
+        "@type": "MobileApplication",
+        "name": "Good Habits",
+        "operatingSystem": "iOS, Android, Wear OS",
+        "applicationCategory": "LifestyleApplication",
+        "description": "{{ t.description }}",
+        "image": "{{ site.origin }}/assets/img/icon-512.png",
+        "inLanguage": ["es", "en"],
+        "publisher": {"@id": "{{ site.origin }}/#org"},
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MXN"}
+      }
+    ]
+  }
+  </script>
+{% endblock %}
+
+{% block nav %}
+  <nav class="topbar__nav" aria-label="Good Habits">
+    <a href="#features">{{ t.nav.features }}</a>
+    <a href="#mascots">{{ t.nav.mascots }}</a>
+    <a href="#plans">{{ t.nav.plans }}</a>
+    <a href="#faq">{{ t.nav.faq }}</a>
+  </nav>
+{% endblock %}
+
+{% block switch %}
+  <a class="lang" href="{{ url(alternate) }}" hreflang="{{ alternate_lang }}" lang="{{ alternate_lang }}">{{ t.switch_label }}</a>
+{% endblock %}
+
+{% macro store_buttons(t, light=false) %}
+  {% if site.launched %}
+  <div class="stores">
+    <a href="{{ site.app_store_url }}"><img src="{{ url(t.badges.app_store) }}" alt="{{ t.badges.app_store_alt }}" height="52"></a>
+    <a href="{{ site.google_play_url }}"><img src="{{ url(t.badges.google_play) }}" alt="{{ t.badges.google_play_alt }}" height="52"></a>
+  </div>
+  {% else %}
+  <div class="soon">
+    <p class="soon__pill">{{ icons.icon("phone", 20) }} {{ t.hero.soon }}</p>
+    <a class="btn {{ 'btn--light' if light }}" href="{{ site.instagram_url }}" rel="noopener">{{ icons.instagram(20) }} {{ t.hero.follow }}</a>
+  </div>
+  {% endif %}
+{% endmacro %}
+
+{% block main %}
+<section class="hero">
+  <div class="blob blob--mint" aria-hidden="true"></div>
+  <div class="blob blob--apricot" aria-hidden="true"></div>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">{{ t.hero.eyebrow }}</p>
+      <h1>{{ t.hero.title }}</h1>
+      <p class="lead">{{ t.hero.body }}</p>
+      {{ store_buttons(t) }}
+      <p class="hero__note">{{ icons.icon("check", 18) }} {{ t.hero.free_note }}</p>
+    </div>
+    <div class="hero__visual">
+      <div class="blob blob--lilac" aria-hidden="true"></div>
+      <figure class="phone phone--hero">
+        <img src="{{ url('/assets/img/screens/' ~ t.screens['items'][0].file ~ '.webp') }}" alt="{{ t.hero.screen_alt }}" width="540" height="1200" fetchpriority="high">
+      </figure>
+      <img class="hero__buddy hero__buddy--pelime" src="{{ url('/assets/img/mascots/pelime.webp') }}" alt="" width="140" height="140">
+      <img class="hero__buddy hero__buddy--goti" src="{{ url('/assets/img/mascots/goti.webp') }}" alt="" width="96" height="96">
+    </div>
+  </div>
+</section>
+
+<section class="offline">
+  <div class="wrap offline__inner">
+    <span class="offline__icon">{{ icons.icon("airplane", 28) }}</span>
+    <div>
+      <h2>{{ t.offline.title }}</h2>
+      <p>{{ t.offline.body }}</p>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow">{{ t.features.eyebrow }}</p>
+      <h2>{{ t.features.title }}</h2>
+    </header>
+    <ul class="features">
+      {% for item in t.features['items'] %}
+      <li class="card feature">
+        <span class="feature__icon feature__icon--{{ loop.index }}">{{ icons.icon(item.icon) }}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.body }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow">{{ t.screens.eyebrow }}</p>
+      <h2>{{ t.screens.title }}</h2>
+    </header>
+    <ul class="screens">
+      {% for item in t.screens['items'] %}
+      <li>
+        <figure>
+          <div class="phone"><img src="{{ url('/assets/img/screens/' ~ item.file ~ '.webp') }}" alt="{{ item.alt }}" width="540" height="1200" loading="lazy"></div>
+          <figcaption>{{ item.caption }}</figcaption>
+        </figure>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section id="mascots" class="section">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow">{{ t.mascots.eyebrow }}</p>
+      <h2>{{ t.mascots.title }}</h2>
+      <p class="lead">{{ t.mascots.body }}</p>
+    </header>
+    <ul class="mascots">
+      {% for item in t.mascots['items'] %}
+      <li class="mascot mascot--{{ item.id }}">
+        <div class="mascot__art"><img src="{{ url('/assets/img/mascots/' ~ item.id ~ '.webp') }}" alt="{{ item.name }}" width="160" height="160" loading="lazy"></div>
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.idea }}</p>
+        <span class="chip {{ 'chip--premium' if item.premium else 'chip--free' }}">{{ t.mascots.premium if item.premium else t.mascots.free }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="mascots__plans">{{ t.mascots.plans }}</p>
+  </div>
+</section>
+
+<section id="plans" class="section section--tint">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow">{{ t.plans.eyebrow }}</p>
+      <h2>{{ t.plans.title }}</h2>
+    </header>
+    <div class="plans">
+      <article class="card plan">
+        <h3>{{ t.plans.free.name }}</h3>
+        <p class="plan__price">{{ t.plans.free.price }}</p>
+        <ul class="checks">
+          {% for item in t.plans.free['items'] %}<li>{{ icons.icon("check", 20) }} {{ item }}</li>{% endfor %}
+        </ul>
+      </article>
+      <article class="card plan plan--premium">
+        <h3>{{ t.plans.premium.name }}</h3>
+        <p class="plan__price">{{ t.plans.premium.price }}</p>
+        <ul class="checks">
+          {% for item in t.plans.premium['items'] %}<li>{{ icons.icon("check", 20) }} {{ item }}</li>{% endfor %}
+        </ul>
+        <p class="plan__note">{{ t.plans.premium.note }}</p>
+        <div class="plan__buddies" aria-hidden="true">
+          {% for id in ["lunel", "solei", "nubi", "nopi"] %}<img src="{{ url('/assets/img/mascots/' ~ id ~ '.webp') }}" alt="" width="56" height="56" loading="lazy">{% endfor %}
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap privacy">
+    <div>
+      <p class="eyebrow">{{ t.privacy.eyebrow }}</p>
+      <h2>{{ t.privacy.title }}</h2>
+      <ul class="checks">
+        {% for item in t.privacy['items'] %}<li>{{ icons.icon("check", 20) }} {{ item }}</li>{% endfor %}
+      </ul>
+      <p><a class="link" href="{{ url(t.links.privacy) }}">{{ t.privacy.link }}</a></p>
+    </div>
+    <img class="privacy__art" src="{{ url('/assets/img/mascots/nopi.webp') }}" alt="" width="220" height="220" loading="lazy">
+  </div>
+</section>
+
+<section id="faq" class="section section--tint">
+  <div class="wrap wrap--narrow">
+    <header class="section__head">
+      <p class="eyebrow">{{ t.faq.eyebrow }}</p>
+      <h2>{{ t.faq.title }}</h2>
+    </header>
+    <div class="faq">
+      {% for item in t.faq['items'] %}
+      <details>
+        <summary>{{ item.q }} {{ icons.icon("expand") }}</summary>
+        <p>{% if item.a_html is defined %}{{ item.a_html }}{% else %}{{ item.a }}{% endif %}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap closing__inner">
+    <div class="closing__buddies" aria-hidden="true">
+      {% for item in t.mascots['items'] %}<img src="{{ url('/assets/img/mascots/' ~ item.id ~ '.webp') }}" alt="" width="72" height="72" loading="lazy">{% endfor %}
+    </div>
+    <h2>{{ t.closing.title }}</h2>
+    <p>{{ t.closing.body }}</p>
+    {{ store_buttons(t, light=true) }}
+  </div>
+</section>
+{% endblock %}
